@@ -25,7 +25,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "bgcf-validate": "./bin/bgcf-validate.mjs"
+    "bgcf-validate": "bin/bgcf-validate.mjs"
   },
   "files": [
     "src",
