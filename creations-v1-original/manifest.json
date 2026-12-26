@@ -1,0 +1,126 @@
+{
+ "v": 2,
+ "core": [
+  {
+   "id": "cre-a",
+   "file": "core-a.bgcf.json",
+   "domain": [
+    "land"
+   ],
+   "kb": 43
+  },
+  {
+   "id": "cre-air-brw",
+   "file": "core-air-brw.bgcf.json",
+   "domain": [
+    "air"
+   ],
+   "kb": 56
+  },
+  {
+   "id": "cre-air-int",
+   "file": "core-air-int.bgcf.json",
+   "domain": [
+    "air"
+   ],
+   "kb": 53
+  },
+  {
+   "id": "cre-air-swm",
+   "file": "core-air-swm.bgcf.json",
+   "domain": [
+    "air"
+   ],
+   "kb": 52
+  },
+  {
+   "id": "cre-air",
+   "file": "core-air.bgcf.json",
+   "domain": [
+    "air"
+   ],
+   "kb": 105
+  },
+  {
+   "id": "cre-g-int",
+   "file": "core-g-int.bgcf.json",
+   "domain": [
+    "land"
+   ],
+   "kb": 50
+  },
+  {
+   "id": "cre-g-swm",
+   "file": "core-g-swm.bgcf.json",
+   "domain": [
+    "land"
+   ],
+   "kb": 30
+  },
+  {
+   "id": "cre-player",
+   "file": "core-player.bgcf.json",
+   "domain": [
+    "land"
+   ],
+   "kb": 78
+  },
+  {
+   "id": "cre-sub-brw",
+   "file": "core-sub-brw.bgcf.json",
+   "domain": [
+    "sub"
+   ],
+   "kb": 112
+  },
+  {
+   "id": "cre-sub-int",
+   "file": "core-sub-int.bgcf.json",
+   "domain": [
+    "sub"
+   ],
+   "kb": 101
+  }
+ ],
+ "craft": [
+  {
+   "id": "cre-ext-rail-runner",
+   "file": "rail-runner.bgcf.json",
+   "name": "Rail Runner",
+   "domain": [
+    "land"
+   ],
+   "arch": "stock",
+   "armourRaw": 0,
+   "weapons": 1,
+   "tell": "Long reach. Hits before it is in range to be hit.",
+   "kb": 78
+  },
+  {
+   "id": "cre-ext-scout-buggy",
+   "file": "scout-buggy.bgcf.json",
+   "name": "Scout Buggy",
+   "domain": [
+    "land"
+   ],
+   "arch": "swarm",
+   "armourRaw": 0,
+   "weapons": 1,
+   "tell": "Light and cheap. Brings friends.",
+   "kb": 78
+  },
+  {
+   "id": "cre-ext-sting-racer",
+   "file": "sting-racer.bgcf.json",
+   "name": "Sting Racer",
+   "domain": [
+    "land"
+   ],
+   "arch": "interceptor",
+   "armourRaw": 0,
+   "weapons": 1,
+   "tell": "Quick and brittle. Out-turns anything heavy.",
+   "kb": 78
+  }
+ ]
+}

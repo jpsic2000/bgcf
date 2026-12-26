@@ -1,0 +1,677 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sicolistudios.com/format/schema/bgcf-v3.schema.json",
+  "title": "Battlegrounds Creation Format v3",
+  "description": "Battlegrounds Creation Format version 3. One finished machine: geometry, materials, a transform per part, what each part is, and which parts move relative to which. Versions 1 and 2 are withdrawn.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "render"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "battlegrounds-creation"
+    },
+    "version": {
+      "const": 3,
+      "description": "Always 3. Versions 1 and 2 are withdrawn; see SPEC 0.4."
+    },
+    "source": {
+      "type": "object",
+      "description": "Diagnostic only. Never read to decide behaviour.",
+      "additionalProperties": false,
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "appVersion": {
+          "type": "string"
+        },
+        "exportedAt": {
+          "type": "integer",
+          "description": "epoch ms"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "domain": {
+      "type": "array",
+      "description": "Absent or empty means unrestricted.",
+      "items": {
+        "enum": [
+          "land",
+          "air",
+          "sea",
+          "sub"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "forward": {
+      "$ref": "#/$defs/vec3",
+      "default": [
+        0,
+        0,
+        1
+      ]
+    },
+    "bounds": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/vec3"
+        },
+        "max": {
+          "$ref": "#/$defs/vec3"
+        }
+      }
+    },
+    "render": {
+      "type": "object",
+      "required": [
+        "materials",
+        "meshes",
+        "parts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "materials": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/material"
+          }
+        },
+        "meshes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/mesh"
+          }
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        }
+      }
+    },
+    "bodies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/body"
+      },
+      "description": "Which parts move together. Absent means one rigid body holding every part. SPEC 5."
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/joint"
+      },
+      "description": "How bodies move relative to each other. Requires bodies. SPEC 6."
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "unitRGB": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": [
+        "albedo",
+        "metal",
+        "rough"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "albedo": {
+          "$ref": "#/$defs/unitRGB",
+          "description": "Linear RGB."
+        },
+        "metal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rough": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emit": {
+          "$ref": "#/$defs/unitRGB"
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "density": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1000,
+          "description": "kg/m3. Mass is computed from this and the baked geometry; it is never declared. foam 50, wood 700, aluminium 2700, steel 7850, lead 11340."
+        }
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "required": [
+        "pos",
+        "nrm",
+        "idx"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pos": {
+          "type": "array",
+          "minItems": 9,
+          "items": {
+            "type": "number"
+          }
+        },
+        "nrm": {
+          "type": "array",
+          "minItems": 9,
+          "items": {
+            "type": "number"
+          }
+        },
+        "idx": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "mesh",
+        "material",
+        "transform"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mesh": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "material": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transform": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "type": "number"
+          },
+          "description": "Column-major 4x4. Translation at 12,13,14. Never baked into vertex positions."
+        },
+        "component": {
+          "$ref": "#/$defs/component"
+        },
+        "fill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1,
+          "description": "Fraction of the part's enclosed volume that is actually material. Builder geometry is solid, so a steel chassis box needs ~0.03 and not 1. See SPEC 3.1.2."
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "description": "What a part physically is. Never how good it is: no normalised figures appear here or in any later version.",
+      "required": [
+        "type"
+      ],
+      "oneOf": [
+        {
+          "title": "wheel",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "radius"
+          ],
+          "properties": {
+            "type": {
+              "const": "wheel"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "metres"
+            },
+            "driven": {
+              "type": "boolean",
+              "default": false
+            },
+            "steered": {
+              "type": "boolean",
+              "default": false
+            },
+            "tread": {
+              "enum": [
+                "tyre",
+                "track"
+              ],
+              "default": "tyre"
+            }
+          }
+        },
+        {
+          "title": "rotor",
+          "description": "Powered spinning aerofoil. axis up is lift; axis forward is thrust.",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "radius",
+            "axis"
+          ],
+          "properties": {
+            "type": {
+              "const": "rotor"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "metres"
+            },
+            "axis": {
+              "$ref": "#/$defs/vec3",
+              "description": "in the part's own space"
+            }
+          }
+        },
+        {
+          "title": "wing",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "area"
+          ],
+          "properties": {
+            "type": {
+              "const": "wing"
+            },
+            "area": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "square metres"
+            },
+            "axis": {
+              "$ref": "#/$defs/vec3",
+              "description": "lift direction; defaults to the part's local +Y"
+            }
+          }
+        },
+        {
+          "title": "control",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "axis"
+          ],
+          "properties": {
+            "type": {
+              "const": "control"
+            },
+            "axis": {
+              "enum": [
+                "pitch",
+                "roll",
+                "yaw"
+              ]
+            },
+            "area": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "square metres"
+            }
+          }
+        },
+        {
+          "title": "thruster",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "axis"
+          ],
+          "properties": {
+            "type": {
+              "const": "thruster"
+            },
+            "axis": {
+              "$ref": "#/$defs/vec3",
+              "description": "thrust direction in the part's own space"
+            },
+            "area": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "nozzle exit area, square metres"
+            }
+          }
+        },
+        {
+          "title": "weapon",
+          "description": "Mount position comes from the part's transform.",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "class",
+            "dir"
+          ],
+          "properties": {
+            "type": {
+              "const": "weapon"
+            },
+            "class": {
+              "type": "string",
+              "description": "Open vocabulary. An unknown class degrades to a default."
+            },
+            "dir": {
+              "$ref": "#/$defs/vec3",
+              "description": "firing direction in the part's own space"
+            },
+            "colour": {
+              "$ref": "#/$defs/unitRGB",
+              "description": "projectile colour, linear RGB"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "title": "buoyancy",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "buoyancy"
+            },
+            "volume": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "cubic metres; omit to use the mesh's own computed volume"
+            }
+          }
+        },
+        {
+          "title": "armour",
+          "description": "Protective value comes from material density and volume, both already in the file.",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "armour"
+            }
+          }
+        },
+        {
+          "title": "vendor extension",
+          "description": "An unrecognised type containing a colon is a vendor extension and loads as structure. A bare unknown type is an error, which keeps the core vocabulary from being quietly forked.",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?:[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
+            }
+          }
+        }
+      ]
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "parts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Indices into render.parts. Every part index appears in exactly one body; the schema cannot check that, the validator does. SPEC 5.1."
+        },
+        "name": {
+          "type": "string",
+          "description": "Diagnostic only. A consumer that reads this to decide behaviour has made the producer part library load-bearing. SPEC 8.3."
+        }
+      }
+    },
+    "joint": {
+      "description": "One joint. SPEC 6.",
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "body",
+        "base"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique within the file."
+        },
+        "type": {
+          "enum": [
+            "hinge",
+            "slide",
+            "slew",
+            "follower"
+          ]
+        },
+        "body": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index into bodies: what moves."
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index into bodies: what it moves against."
+        },
+        "label": {
+          "type": "string",
+          "description": "Operator-facing. Joints sharing a label are operated together."
+        },
+        "axis": {
+          "$ref": "#/$defs/vec3"
+        },
+        "pivot": {
+          "$ref": "#/$defs/vec3"
+        },
+        "min": {
+          "type": "number",
+          "description": "Radians for hinge, metres for slide."
+        },
+        "max": {
+          "type": "number",
+          "description": "Radians for hinge, metres for slide."
+        },
+        "ends": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "body",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "at": {
+                "$ref": "#/$defs/vec3"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "hinge"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "title": "hinge: rotation about pivot, stopping at min/max in radians",
+            "required": [
+              "axis",
+              "pivot"
+            ],
+            "properties": {
+              "ends": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "slide"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "title": "slide: travel along axis in metres. No pivot, because a line has no centre",
+            "required": [
+              "axis"
+            ],
+            "properties": {
+              "ends": false,
+              "pivot": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "slew"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "title": "slew: rotation without end. min and max are forbidden, not merely absent (SPEC 6.2)",
+            "required": [
+              "axis",
+              "pivot"
+            ],
+            "properties": {
+              "ends": false,
+              "min": false,
+              "max": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "follower"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "title": "follower: pose forced by its two pins. Not driven, so it has no range (SPEC 6.4)",
+            "required": [
+              "axis",
+              "ends"
+            ],
+            "properties": {
+              "pivot": false,
+              "min": false,
+              "max": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dependentRequired": {
+    "joints": [
+      "bodies"
+    ]
+  }
+}

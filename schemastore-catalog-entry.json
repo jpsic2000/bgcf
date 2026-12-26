@@ -1,0 +1,8 @@
+{
+  "name": "Battlegrounds Creation Format (BGCF)",
+  "description": "A designed machine: triangle geometry, materials, per-part transforms, components declaring what each part physically is, and the rigid bodies and joints describing what moves",
+  "fileMatch": [
+    "*.bgcf.json"
+  ],
+  "url": "https://sicolistudios.com/format/schema/bgcf-v3.schema.json"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "bgcf",
+  "version": "3.0.0",
+  "description": "Reference reader for the Battlegrounds Creation Format: one machine as triangle geometry, materials, part transforms, rigid bodies and the joints between them. Computes mass, centre of mass and inertia from the file.",
+  "keywords": [
+    "bgcf",
+    "3d",
+    "vehicle",
+    "gamedev",
+    "file-format",
+    "mesh",
+    "physics",
+    "mass-properties",
+    "joints",
+    "rigid-body",
+    "three"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./three": "./src/three.js",
+    "./validate": "./src/validate.js",
+    "./schema": "./schema/bgcf-v3.schema.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "bgcf-validate": "./bin/bgcf-validate.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "schema/bgcf-v3.schema.json",
+    "SPEC.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "three": ">=0.150.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node test/core.test.mjs && node test/three.test.mjs",
+    "validate:examples": "node bin/bgcf-validate.mjs examples/*.bgcf.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jpsic2000/bgcf.git"
+  },
+  "homepage": "https://sicolistudios.com/format/"
+}
