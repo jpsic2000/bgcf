@@ -4,3 +4,16 @@ node_modules/
 
 # Local working notes: these carry local paths and account steps, not repo content.
 PUBLISH-V3-STEPS.md
+
+# Working model sets. These are Sicoli Studios' own craft and historical
+# conversions, not part of the format: 62 files and ~8 MB of game assets in
+# withdrawn versions. What a reader needs to test against lives in examples/.
+creations-v1-original/
+creations-v2/
+creations-v3/
+creations-pre-rotorfix/
+creations-john-built-6/
+
+# Dead v1 artefacts
+build-craft-manifest-v1-backup.mjs
+format-page-v1-backup.html
